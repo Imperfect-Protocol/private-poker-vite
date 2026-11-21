@@ -1,11 +1,12 @@
 import { useEffect } from 'react';
 import { useConnection } from 'wagmi';
-import { Mail, Wallet, X } from 'lucide-react';
+import { ArrowUpRight, Mail, Wallet, X } from 'lucide-react';
 import CopyValueRow from '@/components/ui/CopyValueRow';
 import { useCopyFeedback } from '@/hooks/useCopyFeedback';
 
 export const CONTACT_EMAIL = 'info@contact.imperfectprotocol.ie';
 export const VERIFY_EMAIL = 'verify@contact.imperfectprotocol.ie';
+const PERSONAL_PAGE_URL = 'https://sadhbh.imperfectprotocol.ie/#hero';
 
 const COPY_BY_MODE = {
   contact: {
@@ -92,6 +93,18 @@ export default function ContactVerifyDialog({ mode = 'contact', onClose }) {
             onCopy={() => emailCopy.copy(copy.email)}
             label="Copy email address"
           />
+
+          {mode === 'contact' && (
+            <a
+              href={PERSONAL_PAGE_URL}
+              target="_blank"
+              rel="noreferrer"
+              className="inline-flex h-11 items-center justify-center gap-2 rounded-lg border border-white/15 text-xs font-black uppercase tracking-widest text-slate-200 transition-colors hover:border-cyan-400/50 hover:text-cyan-100"
+            >
+              Visit my page
+              <ArrowUpRight size={14} aria-hidden />
+            </a>
+          )}
 
           {mode === 'verify' && (
             <>
