@@ -1,7 +1,7 @@
 export const mesh = {
   key: 'main',
   endpoints: [
-    { url: 'https://private-mesh.wasmer.app/mesh' },
+    { url: 'https://mesh.imperfectprotocol.ie/mesh' },
   ],
   iceServers: [
     { urls: 'stun:stun.l.google.com:19302' },
